@@ -1,5 +1,9 @@
 import mongoose, { Schema, models, model, Document } from "mongoose";
 
+export enum UserTypeEnum{
+  USER = "USER",
+  ADMIN = "ADMIN"
+}
 // 1. Define the User Interface
 export interface IUser{
   // Fields managed by NextAuth

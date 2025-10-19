@@ -5,7 +5,8 @@ import GoogleProvider from "next-auth/providers/google"
 import { MongoDBAdapter } from "@auth/mongodb-adapter"
 import clientPromise from "@/lib/mongoClient"
 import dbConnect from "@/lib/dbConnect"
-import UserModel from "@/models/User" // Make sure this path is correct
+import UserModel from '@/models/user'
+ // Make sure this path is correct
 
 // This is the core of the new setup
 export const { handlers, signIn, signOut, auth } = NextAuth({

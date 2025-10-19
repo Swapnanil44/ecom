@@ -1,8 +1,8 @@
 import mongoose, { Schema, models, model, Document, Types } from "mongoose";
-import { IUser } from "./User"; // Import the User interface
+ // Import the User interface
 
 // 1. Define the Address Interface
-export interface IAddress extends Document {
+export interface IAddress{
   userId: Types.ObjectId; // Reference the User's ObjectId
   street: string;
   city: string;
