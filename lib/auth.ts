@@ -1,18 +1,16 @@
 // auth.ts (in your project root)
-
 import NextAuth from "next-auth"
 import GoogleProvider from "next-auth/providers/google"
 import { MongoDBAdapter } from "@auth/mongodb-adapter"
 import clientPromise from "@/lib/mongoClient"
 import dbConnect from "@/lib/dbConnect"
 import UserModel from '@/models/user'
- // Make sure this path is correct
 
 // This is the core of the new setup
 export const { handlers, signIn, signOut, auth } = NextAuth({
   // 1. ADAPTER
   adapter: MongoDBAdapter(clientPromise),
-
+  
   // 2. PROVIDERS
   providers: [
     GoogleProvider({
@@ -20,14 +18,32 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
       clientSecret: process.env.GOOGLE_CLIENT_SECRET!,
     }),
   ],
-
+  
   // 3. SESSION STRATEGY
   session: {
     strategy: "jwt",
   },
-
-  // 4. CALLBACKS
-  // These are the same callbacks we defined before to add 'id' and 'role'
+  
+  // 4. EVENTS - THIS IS THE FIX
+  events: {
+    async createUser({ user }) {
+      // When a new user is created, update them with default role
+      await dbConnect();
+      await UserModel.findByIdAndUpdate(
+        user.id,
+        {
+          $set: {
+            role: "USER",
+            addresses: [],
+            orders: []
+          }
+        },
+        { new: true }
+      );
+    }
+  },
+  
+  // 5. CALLBACKS
   callbacks: {
     async jwt({ token, user }) {
       if (user) {
@@ -44,8 +60,8 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
     async session({ session, token }) {
       // Add info to the session object
       if (token) {
-        session.user.id = token.id;
-        session.user.role = token.role;
+        session.user.id = token.id as string;
+        session.user.role = token.role as "USER" | "ADMIN";
       }
       return session;
     },

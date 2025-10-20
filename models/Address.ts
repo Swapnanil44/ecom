@@ -2,7 +2,7 @@ import mongoose, { Schema, models, model, Document, Types } from "mongoose";
  // Import the User interface
 
 // 1. Define the Address Interface
-export interface IAddress{
+export interface IAddress extends Document{
   userId: Types.ObjectId; // Reference the User's ObjectId
   street: string;
   city: string;
@@ -31,5 +31,6 @@ const AddressSchema = new Schema<IAddress>({
 });
 
 // 3. Export the Model
-export default (models.Address as mongoose.Model<IAddress>) ||
-  model<IAddress>("Address", AddressSchema);
+const Address = models.Address || model<IAddress>("Address", AddressSchema);
+
+export default Address as mongoose.Model<IAddress>;

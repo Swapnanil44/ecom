@@ -62,5 +62,6 @@ const UserSchema = new Schema<IUser>(
 // Note: The NextAuth adapter will *automatically* create and manage
 // 'accounts', 'sessions', and 'verification_tokens' collections.
 // You only need to define the Mongoose model for 'User'.
-export default (models.User as mongoose.Model<IUser>) ||
-  model<IUser>("User", UserSchema);
+const User = models.User || model<IUser>("User", UserSchema);
+
+export default User as mongoose.Model<IUser>;

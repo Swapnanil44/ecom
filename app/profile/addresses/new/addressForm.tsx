@@ -10,6 +10,8 @@ import { Label } from '@/components/ui/label'
 import { Checkbox } from '@/components/ui/checkbox'
 import SubmitButton from '@/components/submitButton'
 import { toast } from 'sonner'
+import { useRouter } from 'next/navigation'
+
 
 export default function AddressForm() {
     const addressFormState: AddressFormState = {
@@ -17,15 +19,27 @@ export default function AddressForm() {
         success: false
     }
     
-    // You are using useActionState, which is correct for new React versions.
-    // Removed the unused 'useFormState' import.
+    const router = useRouter()
     const [state, formAction] = useActionState(createAddress, addressFormState)
 
-    useEffect(()=>{
-        if(state.message){
+    useEffect(() => {
+        if (state.message) {
+            // Always show the toast message (for success or error)
             toast(state.message)
+
+            // 3. Check for the success flag
+            if (state.success) {
+                // Give the user a moment to see the toast
+                const timer = setTimeout(() => {
+                    // 4. Redirect to the profile page
+                    router.push('/profile') // <-- CHANGE '/profile' to your actual path
+                }, 500); // 1.5 second delay
+
+                // Cleanup the timer if the component unmounts
+                return () => clearTimeout(timer);
+            }
         }
-    },[state])
+    }, [state, router])
     return (
         <form action={formAction} className="space-y-4">
             {/* Street */}

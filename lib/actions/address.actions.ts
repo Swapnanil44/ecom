@@ -6,6 +6,7 @@ import Address from "@/models/address";
 import dbConnect from "../dbConnect";
 import { revalidatePath } from "next/cache";
 import { AddressFormState, AddressSchema } from "../types/address.types";
+import User from "@/models/user";
 
 
 export async function createAddress(
@@ -61,6 +62,12 @@ export async function createAddress(
     });
 
     await newAddress.save();
+
+    await User.findByIdAndUpdate(
+      userId,
+      { $push: { addresses: newAddress._id } },
+      { new: true }
+    );
 
     revalidatePath("/profile");
 
