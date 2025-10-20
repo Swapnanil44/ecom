@@ -56,6 +56,7 @@ function SignInButton() {
 
 export async function Navbar() {
   const session = await auth();
+  console.log(session)
   const user = session?.user;
   const userId = user?.id;
 
