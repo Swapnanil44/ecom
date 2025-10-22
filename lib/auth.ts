@@ -35,7 +35,8 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
           $set: {
             role: "USER",
             addresses: [],
-            orders: []
+            orders: [],
+            products: []
           }
         },
         { new: true }

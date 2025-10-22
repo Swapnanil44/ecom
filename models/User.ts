@@ -16,7 +16,7 @@ export interface IUser{
   role: "USER" | "ADMIN";
   addresses: Schema.Types.ObjectId[];
   orders: Schema.Types.ObjectId[];
-  
+  products: Schema.Types.ObjectId[];
   // Timestamps
   createdAt: Date;
   updatedAt: Date;
@@ -52,6 +52,12 @@ const UserSchema = new Schema<IUser>(
         ref: "Order",
       },
     ],
+    products: [
+      {
+        type: Schema.Types.ObjectId,
+        ref: "Product"
+      }
+    ]
   },
   {
     timestamps: true, // Adds createdAt and updatedAt

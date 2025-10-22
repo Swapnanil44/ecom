@@ -1,5 +1,5 @@
 import React from 'react'
-import AddressForm from './addressForm'
+import AddressForm from '../../../../components/forms/addressForm'
 
 // Import shadcn Card components
 import {
